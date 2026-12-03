@@ -1,0 +1,38 @@
+filters:
+  and:
+  - file.inFolder("Intent")
+  - file.ext == "md"
+  - type == "objective"
+  - status == "open"
+views:
+- type: table
+  name: 達成型
+  order:
+  - file.name
+  - note.status
+  - note.authority
+  - note.importance
+  - note.urgency
+  - note.due
+  filters:
+    and:
+    - mode == "achievement"
+- type: table
+  name: 維持型
+  order:
+  - file.name
+  - note.condition
+  - note.review_after
+  - note.status
+  filters:
+    and:
+    - mode == "maintenance"
+- type: table
+  name: 反復型
+  order:
+  - file.name
+  - note.next_due
+  - note.status
+  filters:
+    and:
+    - mode == "recurring"

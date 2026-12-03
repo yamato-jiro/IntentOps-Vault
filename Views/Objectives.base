@@ -1,0 +1,21 @@
+filters:
+  and:
+  - file.inFolder("Intent")
+  - file.ext == "md"
+  - type == "objective"
+views:
+- type: table
+  name: すべての目的
+  order: &id001
+  - file.name
+  - note.status
+  - note.authority
+  - note.importance
+  - note.urgency
+  - note.due
+- type: table
+  name: 未終了
+  order: *id001
+  filters:
+    and:
+    - status == "open"

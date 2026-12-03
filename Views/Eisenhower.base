@@ -1,0 +1,55 @@
+filters:
+  and:
+  - file.inFolder("Intent")
+  - file.ext == "md"
+  - type == "objective"
+  - status == "open"
+views:
+- type: table
+  name: Q1 重要・緊急
+  order: &id001
+  - file.name
+  - note.status
+  - note.authority
+  - note.importance
+  - note.urgency
+  - note.due
+  filters:
+    and:
+    - importance != null
+    - urgency != null
+    - importance >= 4
+    - urgency >= 4
+- type: table
+  name: Q2 重要・非緊急
+  order: *id001
+  filters:
+    and:
+    - importance != null
+    - urgency != null
+    - importance >= 4
+    - urgency <= 3
+- type: table
+  name: Q3 非重要・緊急
+  order: *id001
+  filters:
+    and:
+    - importance != null
+    - urgency != null
+    - importance <= 3
+    - urgency >= 4
+- type: table
+  name: Q4 非重要・非緊急
+  order: *id001
+  filters:
+    and:
+    - importance != null
+    - urgency != null
+    - importance <= 3
+    - urgency <= 3
+- type: table
+  name: 未評価
+  order: *id001
+  filters:
+    and:
+    - importance == null || urgency == null
