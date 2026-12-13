@@ -1,0 +1,31 @@
+---
+id: REPLACE-WITH-UNIQUE-ID
+type: objective
+mode: achievement
+status: open
+authority: record
+---
+
+# タイトル
+
+## Original Intent
+
+## Amendments
+
+## GCENA
+
+### Goal
+
+### Constraints
+
+### Edge cases
+
+### Non-goals
+
+### Acceptance
+
+## Means
+
+## Evidence
+
+## Notes

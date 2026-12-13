@@ -1,0 +1,13 @@
+filters:
+  and:
+  - file.inFolder("Intent")
+  - file.ext == "md"
+  - type == "means"
+views:
+- type: table
+  name: すべての手段
+  order:
+  - file.name
+  - note.status
+  - note.requires
+  - note.importance
