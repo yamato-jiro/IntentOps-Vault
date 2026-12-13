@@ -1,0 +1,85 @@
+filters:
+  and:
+  - file.inFolder("Intents")
+  - file.ext == "md"
+  - type == "objective"
+properties:
+  file.name:
+    displayName: Intent
+  note.completed:
+    displayName: 完了
+  note.stage:
+    displayName: 推進状態
+  note.disposition:
+    displayName: 終了区分
+views:
+- type: table
+  name: Inbox
+  filters:
+    and:
+    - completed == false
+    - disposition == "normal"
+    - stage == "inbox"
+  order:
+  - file.name
+  - note.completed
+  - note.stage
+- type: table
+  name: Active
+  filters:
+    and:
+    - completed == false
+    - disposition == "normal"
+    - stage == "active"
+    - mode == "achievement"
+  order:
+  - file.name
+  - note.completed
+  - note.stage
+- type: table
+  name: Someday
+  filters:
+    and:
+    - completed == false
+    - disposition == "normal"
+    - stage == "someday"
+  order:
+  - file.name
+  - note.completed
+  - note.stage
+- type: table
+  name: Ongoing
+  filters:
+    and:
+    - completed == false
+    - disposition == "normal"
+    - stage == "active"
+    - or:
+      - mode == "maintenance"
+      - mode == "recurring"
+  order:
+  - file.name
+  - note.mode
+  - note.condition
+  - note.next_due
+  - note.stage
+- type: table
+  name: Completed
+  filters:
+    and:
+    - completed == true
+    - disposition == "normal"
+  order:
+  - file.name
+  - note.completed
+  - note.stage
+- type: table
+  name: Closed
+  filters:
+    and:
+    - or:
+      - disposition == "cancelled"
+      - disposition == "obsolete"
+  order:
+  - file.name
+  - note.disposition

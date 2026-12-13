@@ -20,7 +20,7 @@ UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, uni
 
 def validate(root):
     errors, records = [], {}
-    for path in sorted((root / 'Intent').rglob('*.md')):
+    for path in sorted((root / 'Intents').rglob('*.md')):
         label = str(path.relative_to(root))
         def err(message): errors.append(f'{label}: {message}')
         try:
@@ -34,11 +34,16 @@ def validate(root):
                 err('invalid or missing id'); continue
             if uid in records: err(f'duplicate id {uid}'); continue
             records[uid] = (label, data)
-            kind, status = data.get('type'), data.get('status')
+            kind = data.get('type')
+            completed, disposition = data.get('completed'), data.get('disposition')
             if kind not in ('objective','means'): err('invalid type')
-            if status not in ('open','done','cancelled','obsolete'): err('invalid status')
+            if type(completed) is not bool: err('completed must be boolean')
+            if disposition not in ('normal','cancelled','obsolete'): err('invalid disposition')
+            if completed is True and disposition != 'normal': err('completed conflicts with disposition')
+            if 'status' in data: err('legacy status must be migrated')
             if kind == 'objective':
-                if status == 'obsolete': err('objective cannot be obsolete')
+                if disposition == 'obsolete': err('objective cannot be obsolete')
+                if data.get('stage') not in ('inbox','someday','active'): err('invalid/missing objective stage')
                 if data.get('mode') not in ('achievement','maintenance','recurring'): err('invalid/missing objective mode')
                 if not re.search(r'^## Original Intent[ \t]*$', text[m.end():], re.M): err('missing Original Intent heading')
             if 'mode' in data and data['mode'] not in ('achievement','maintenance','recurring'): err('invalid mode')
@@ -50,6 +55,16 @@ def validate(root):
             if not isinstance(deps,list) or any(not isinstance(v,str) or not v for v in deps): err('requires must be list of IDs')
             elif len(set(deps)) != len(deps): err('duplicate requires')
         except (OSError, UnicodeError, yaml.YAMLError, ValueError, TypeError) as e: err(str(e))
+    # Detect checklist entries directly pointing at Standalone Intent paths.
+    for path in [root/'Intent Board.md', *(root/'Intents').rglob('*.md')]:
+        if not path.exists(): continue
+        fenced = False
+        for n, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
+            if re.match(r'^\s*(`{3,}|~{3,})', line):
+                fenced = not fenced
+                continue
+            if not fenced and re.match(r'^\s*[-*+]\s+\[[ xX]\]\s+\[\[Intents/', line):
+                errors.append(f'{path.relative_to(root)}:{n}: standalone link must not have a checkbox')
     graph = {}
     for uid,(label,data) in records.items():
         deps=data.get('requires',[])
@@ -72,7 +87,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     root=parser.parse_args().root.resolve()
-    if not (root/'Intent').is_dir(): print('Intent directory missing',file=sys.stderr); return 2
+    if not (root/'Intents').is_dir(): print('Intents directory missing',file=sys.stderr); return 2
     errors,n=validate(root)
     for e in errors: print(e,file=sys.stderr)
     print(f'{n} independent Intent files; {len(errors)} validation errors')

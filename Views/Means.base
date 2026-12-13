@@ -1,6 +1,6 @@
 filters:
   and:
-  - file.inFolder("Intent")
+  - file.inFolder("Intents")
   - file.ext == "md"
   - type == "means"
 views:
@@ -8,6 +8,7 @@ views:
   name: すべての手段
   order:
   - file.name
-  - note.status
+  - note.completed
+  - note.disposition
   - note.requires
   - note.importance

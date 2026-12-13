@@ -1,21 +1,30 @@
 filters:
   and:
-  - file.inFolder("Intent")
+  - file.inFolder("Intents")
   - file.ext == "md"
   - type == "objective"
 views:
 - type: table
   name: すべての目的
-  order: &id001
+  order:
   - file.name
-  - note.status
+  - note.completed
+  - note.disposition
   - note.authority
   - note.importance
   - note.urgency
   - note.due
 - type: table
   name: 未終了
-  order: *id001
+  order:
+  - file.name
+  - note.completed
+  - note.disposition
+  - note.authority
+  - note.importance
+  - note.urgency
+  - note.due
   filters:
     and:
-    - status == "open"
+    - completed == false
+    - disposition == "normal"

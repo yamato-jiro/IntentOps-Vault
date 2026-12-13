@@ -1,15 +1,17 @@
 filters:
   and:
-  - file.inFolder("Intent")
+  - file.inFolder("Intents")
   - file.ext == "md"
   - type == "objective"
-  - status == "open"
+  - completed == false
+  - disposition == "normal"
 views:
 - type: table
   name: 達成型
   order:
   - file.name
-  - note.status
+  - note.completed
+  - note.disposition
   - note.authority
   - note.importance
   - note.urgency
@@ -23,7 +25,8 @@ views:
   - file.name
   - note.condition
   - note.review_after
-  - note.status
+  - note.completed
+  - note.disposition
   filters:
     and:
     - mode == "maintenance"
@@ -32,7 +35,8 @@ views:
   order:
   - file.name
   - note.next_due
-  - note.status
+  - note.completed
+  - note.disposition
   filters:
     and:
     - mode == "recurring"

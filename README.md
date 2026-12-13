@@ -21,7 +21,13 @@ Codex・Antigravity・Muse Code は `.agents/skills/` が共通のスキル正�
 - 「共通手段や大きなファイルを整理して」→ intent-refactor
 
 ## 閲覧
-[[Views/Dashboard]] を開く。Basesはファイル単位、標準検索はInner Intent単位。外部依存の実効優先度・実行可能性・反復期限の完全な自動計算は初期版では行わず、レビュー時に評価する。
+最初に [[Intent Board]] を開く（ブックマーク登録推奨）。詳細分析には [[Views/Dashboard]] を開く。Basesはファイル単位、標準検索はInline Intent単位。外部依存の実効優先度・実行可能性・反復期限の完全な自動計算は初期版では行わず、レビュー時に評価する。
 
 ## 運用上の限界
 ルールファイルはアクセス制御ではない。Git差分と人間の確認を併用する。ローカルファイルが使えてもモデル処理までローカルとは限らない。別エージェントを同時に編集させない。自動起動・通知・外部接続は未設定。
+
+## v2.1の運用
+`Intents/` はStandalone Intent専用。Inline IntentはBoardまたは所属MD内に保持する。BoardのInbox等に `- [ ] 原文` を書くだけで登録。単純な目的も未検討の願望もInlineで保持し、必要なときだけStandaloneに昇格する。Standaloneの `completed` をObsidianのプロパティ型「チェックボックス」に設定する。BoardのBasesで完了を切り替える。Ongoingの完了は継続自体の終了なので、個別ファイルで条件を確認して操作する。実行許可はauthorityで別管理。Inlineの完了済み項目は手動またはAIの整理でCompletedへ移動する。
+
+## 旧版からの移行
+このZIPは空の初期Vaultであり、既存のIntentデータは含まない。上書き前にバックアップし、既存データは保持したまま構成ファイルを比較・移行する。[[Policies/Migration]] に変換規則を記載。

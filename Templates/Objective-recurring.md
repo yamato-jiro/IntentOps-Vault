@@ -2,7 +2,9 @@
 id: REPLACE-WITH-UNIQUE-ID
 type: objective
 mode: recurring
-status: open
+completed: false
+disposition: normal
+stage: inbox
 authority: record
 ---
 

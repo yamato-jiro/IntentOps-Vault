@@ -1,7 +1,8 @@
 ---
 id: REPLACE-WITH-UNIQUE-ID
 type: means
-status: open
+completed: false
+disposition: normal
 ---
 # タイトル
 
